@@ -100,6 +100,22 @@ Their MIME types are private as well (`audio/x-lyrplay-opus`,
 streams, so `audio/ogg` here made Ogg radio stations fail on every player
 whenever LMS read this plugin last (1.4.0 to 1.5.3).
 
+### DSD Files (DSF, DFF)
+
+From 1.5.7, DSD files play with LyrPlay's Opus, Ogg Vorbis and MP3 formats.
+The server converts them with its own `sox` and encodes them like FLAC files
+(Opus 256 kbps, Ogg Vorbis quality 10, MP3 320 kbps). Before 1.5.7 these
+tracks did not start. The lossless formats are not changed: LyrPlay gets the
+DSD file as it is and converts it in the app.
+
+- **Server load:** the conversion is heavy (about 6 times real time on a
+  16-core x86 server). On a small server, use a lossless format for DSD.
+- **Seeking:** works for DSF, with a delay of some seconds. A DFF track
+  starts again from the beginning.
+- **Level:** no gain is added, so an SACD rip plays about 6 dB quieter than
+  the same music as FLAC.
+- Local files only.
+
 ### Capability Flags You Can Use
 
 - **I** (Input) - Reads the source from stdin: streaming services (Qobuz, Tidal…) and remote URLs. Without it, LMS skips the rule for those sources and plays them in their native format
